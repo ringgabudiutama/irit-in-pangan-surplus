@@ -1,0 +1,6 @@
+config/db-lokal.txt
+config/ai-lokal.txt
+public/uploads/*/*.jpg
+*.bat
+*.zip
+.git

@@ -1,0 +1,26 @@
+{
+  "name": "Irit.in — Belanja irit, pangan nggak kebuang",
+  "short_name": "Irit.in",
+  "description": "Pangan instan surplus dari toko kelontong dekat kampus, lebih murah dan diambil sendiri.",
+  "lang": "id",
+  "start_url": "/beranda",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#00AA5B",
+  "icons": [
+    {
+      "src": "/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

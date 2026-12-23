@@ -1,0 +1,8 @@
+# file berisi password/API key lokal: jangan pernah di-commit
+config/db-lokal.txt
+config/ai-lokal.txt
+config/*.local.php
+.env
+*.log
+.DS_Store
+Thumbs.db

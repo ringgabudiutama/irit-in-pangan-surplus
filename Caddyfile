@@ -1,0 +1,12 @@
+{
+	frankenphp
+	auto_https off
+	admin off
+}
+
+:{$PORT:80} {
+	root * /app/public
+	encode zstd gzip
+	# file statis (css, js, gambar) dilayani langsung; sisanya ke public/index.php
+	php_server
+}

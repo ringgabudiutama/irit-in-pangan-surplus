@@ -1,0 +1,53 @@
+Irit.in - CARA DEPLOY KE VERCEL
+=================================
+Aplikasi dijalankan di Vercel lewat Docker (file Dockerfile dan Caddyfile sudah ada di folder ini).
+Database pakai PostgreSQL online dari Neon (bisa dibuat langsung dari dashboard Vercel).
+Foto upload dan status login sudah disimpan di database, jadi aman di Vercel.
+
+YANG DIBUTUHKAN
+  - Akun Vercel (vercel.com, bisa daftar pakai akun GitHub/Google)
+  - Node.js di laptop (untuk perintah "vercel")
+  - psql (ikut terpasang bersama PostgreSQL di laptop)
+
+LANGKAH 1 - Pasang Vercel CLI dan login (PowerShell)
+  npm i -g vercel
+  vercel login
+
+LANGKAH 2 - Buat project dan deploy pertama
+  cd "$env:USERPROFILE\OneDrive\Dokumen\iritin"
+  vercel
+  Jawab pertanyaannya: Set up and deploy? -> Y, pilih akunmu, Link to existing project? -> N,
+  nama project -> iritin, folder -> ./ (Enter).
+  Deploy pertama boleh error "Database belum tersambung" karena database belum dibuat.
+
+LANGKAH 3 - Buat database Neon
+  Buka vercel.com -> project iritin -> tab Storage -> Create Database -> pilih Neon (Postgres)
+  -> ikuti langkahnya -> sambungkan ke project iritin.
+  Vercel otomatis menambahkan environment variable DATABASE_URL ke project.
+  Salin nilai DATABASE_URL (Settings -> Environment Variables, atau di halaman database Neon).
+
+LANGKAH 4 - Isi database online dengan data dummy (PowerShell, masih di folder iritin)
+  psql "TEMPEL_DATABASE_URL_DI_SINI" -f database\iritin_lengkap.sql
+  (Kalau psql tidak dikenali, pakai alamat lengkap:
+   & "C:\Program Files\PostgreSQL\16\bin\psql.exe" "DATABASE_URL" -f database\iritin_lengkap.sql)
+  Bisa juga lewat Neon: buka SQL Editor, tempel seluruh isi iritin_lengkap.sql, klik Run.
+
+LANGKAH 5 - (Opsional) Kunci Irit AI
+  Vercel -> project -> Settings -> Environment Variables, tambahkan:
+    NOVA_AI_PROVIDER = gemini
+    NOVA_AI_KEY      = kunci API kamu
+  Pengaturan lain (sudah ada nilai bawaan, ubah kalau perlu):
+    APP_DEBUG = 0   (error disembunyikan)
+    OTP_DEMO  = 1   (kode OTP tampil di layar, karena WhatsApp masih simulasi; juri tetap bisa daftar)
+
+LANGKAH 6 - Deploy versi produksi
+  vercel --prod
+  Link yang muncul (https://iritin-xxxx.vercel.app) bisa langsung dibuka dan dibagikan.
+
+KALAU UPDATE KODE
+  Jalankan lagi: vercel --prod
+
+CATATAN
+  - Container Runtime di Vercel masih berstatus Beta, biaya mengikuti pemakaian Vercel Functions.
+  - Jangan taruh password database atau kunci AI di dalam file; cukup di Environment Variables Vercel.
+  - Kalau build gagal, buka Vercel -> Deployments -> klik deploy yang gagal -> salin log error-nya.
