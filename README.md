@@ -1,71 +1,48 @@
-# Irit.in — Smart Inventory & Surplus Marketplace
+# Irit.in
 
-Aplikasi web (bisa dipasang di HP seperti aplikasi) untuk mengurangi food waste di toko ritel pangan.
-Dibuat dengan **PHP native (tanpa framework), HTML, CSS, JavaScript, dan PostgreSQL**.
+![Irit.in](docs/gambar/sampul.jpg)
 
-## Yang dibutuhkan
-- PHP 8.1 atau lebih baru, dengan ekstensi `pdo_pgsql` dan `mbstring` (opsional `curl` untuk Irit AI pakai Claude)
-- PostgreSQL 13 atau lebih baru
+Aplikasi web tempat toko kelontong menjual pangan yang mendekati tanggal kedaluwarsa dengan harga lebih murah, dan mahasiswa di sekitar kampus mengambilnya sendiri di toko. Disiapkan untuk PKM-K 2027.
 
-> Di Windows: pakai Laragon/XAMPP, lalu aktifkan `extension=pdo_pgsql` dan `extension=pgsql` di `php.ini`.
+| | |
+| --- | --- |
+| **Peran** | Ketua tim, Full-stack, dan UI/UX |
+| **Tim** | 5 mahasiswa |
+| **Teknologi** | PHP native, PostgreSQL, JavaScript, Docker |
+| **Tahun** | 2026–sekarang |
 
-## Cara menjalankan
-1. **Buat database**
-   ```bash
-   createdb -U postgres iritin
-   psql -U postgres -d iritin -f database/schema.sql
-   psql -U postgres -d iritin -f database/seed.sql
-   ```
-   (Atau lewat pgAdmin: buat database `iritin`, buka Query Tool, jalankan isi `schema.sql` lalu `seed.sql`.)
-2. **Atur koneksi**: salin `config/config.example.php` menjadi `config/config.php`, lalu isi `host`, `port`, `user`, `password` PostgreSQL kamu.
-3. **Jalankan server**
-   ```bash
-   php -S localhost:8000 -t public public/index.php
-   ```
-   Buka http://localhost:8000. Kalau pakai Laragon/XAMPP/Apache, arahkan document root ke folder `public/` (file `.htaccess` sudah disiapkan).
+## Yang bisa dilakukan
 
-## Akun dummy (data fiktif untuk mencoba alur)
-| Peran | Nomor HP | Kata sandi | Catatan |
-|---|---|---|---|
-| Pembeli | 081234567890 | nova12345 | Dimas: pesanan di semua status (PIN 4821 siap diambil), keranjang terisi |
-| Pembeli | 081234500001–0004 | nova12345 | Sinta, Bayu, Dewi, Andi |
-| Mitra | 081200000001 | mitra12345 | Toko Berkah: pesanan Sinta (PIN 3307, tunai) & Bayu (PIN 5512) |
-| Mitra | 081200000002 | mitra12345 | Kios Bu Sri: pesanan Dimas (PIN 7310) & Dewi (PIN 9024) |
+- **Pembeli** mencari produk, bertanya ke Irit AI, membayar, lalu mengambil barang dengan kode QR atau PIN.
+- **Toko** memindai barcode, memantau tanggal kedaluwarsa, dan mendapat saran potongan harga dari perkiraan laku.
+- Produk yang lewat tanggal turun sendiri dari etalase.
+- Bisa dipasang di HP seperti aplikasi biasa.
 
-Isi data: 2 toko, 7 produk berfoto, stok dengan berbagai tanggal kedaluwarsa (termasuk yang sudah lewat), ±240 pesanan 60 hari terakhir, ±100 ulasan, chat, notifikasi, pencairan dana, dan riwayat masuk. Tanggal dan jam ambil dihitung dari saat database diisi.
+<p>
+  <img src="docs/gambar/layar-1.jpg" width="24%" alt="Beranda pembeli">
+  <img src="docs/gambar/layar-2.jpg" width="24%" alt="Halaman produk">
+  <img src="docs/gambar/layar-3.jpg" width="24%" alt="Saran harga untuk toko">
+  <img src="docs/gambar/layar-4.jpg" width="24%" alt="Laporan toko">
+</p>
 
-## Fitur
-**Pembeli:** sambutan Irit AI, daftar + verifikasi OTP, masuk (terkunci 15 menit setelah 5x salah), lupa sandi, beranda, kategori, pencarian + urutan, detail produk, toko, favorit, keranjang per toko + jam ambil, bayar QRIS (15 menit) atau bayar di toko, kode ambil QR + PIN, riwayat pesanan, ulasan, beli lagi, chat toko, Irit AI (paket hemat sesuai anggaran, arti label tanggal, ide resep), notifikasi, pengaturan, profil.
+## Menjalankan di laptop
 
-**Mitra toko:** dasbor + ringkasan risiko dari Irit AI, Smart Inventory (scan barcode pakai kamera / ketik manual, batch + tanggal kedaluwarsa, filter), prediksi laku + saran potongan harga, tayang/turunkan dari etalase, kalender kedaluwarsa, catat produk ditarik, pesanan masuk, verifikasi PIN/QR (terkunci 5 menit setelah 3x salah), serah pesanan, laporan + **unduh PDF**, pencairan dana, rekening, profil toko, chat pembeli.
+Butuh PHP 8.1 ke atas dan PostgreSQL 13 ke atas.
 
-**Pengaturan akun (semua peran):** foto profil (upload, dipotong persegi otomatis, bisa dihapus), ubah nama/email/area ambil, ganti kata sandi (cek sandi lama + indikator kekuatan + opsi keluarkan semua perangkat), ganti nomor WhatsApp (verifikasi kode ke nomor baru), riwayat masuk & perangkat (berhasil/gagal, perangkat, IP) + "keluarkan semua perangkat lain", notifikasi masuk dari perangkat baru, 4 pengaturan notifikasi, unduh data saya (JSON), hapus akun pembeli (data pribadi dihapus, riwayat transaksi toko tetap utuh tanpa identitas).
-
-**Preferensi belanja (pembeli):** batas jarak toko, urutan pencarian bawaan, kategori favorit (muncul paling atas di beranda), tampil/sembunyikan penjelasan label tanggal.
-
-**Foto produk (mitra):** unggah foto saat menambah produk baru, atau ganti foto di halaman produk (foto ditampilkan utuh dengan latar putih).
-
-**Pengaturan toko (mitra):** logo toko, deskripsi, nomor telepon toko, jam buka, hari libur rutin, tutup sementara (produk disembunyikan + pesan untuk pembeli), tayang otomatis H-3 sesuai saran Irit AI, pengingat kedaluwarsa 3/5/7/14 hari.
-
-> Database lama otomatis diperbarui (kolom/tabel baru ditambahkan) saat aplikasi pertama kali dibuka, tanpa menghapus data.
-
-**Otomatis (berjalan saat ada yang membuka aplikasi, maks. 1x per menit):** produk lewat tanggal turun dari etalase, QRIS yang lewat 15 menit dibatalkan dan stok kembali, pesanan tidak diambil 15 menit setelah jam ambil dibatalkan.
-
-## Yang masih simulasi
-- **Pembayaran QRIS**: kode QR dan batas waktu asli, tapi status lunas lewat tombol "Saya sudah bayar". Untuk sungguhan, sambungkan ke payment gateway (Midtrans/Xendit) dan ubah `order_pay_confirm` jadi webhook.
-- **OTP WhatsApp**: saat `debug = true`, kode ditampilkan di layar. Untuk sungguhan, kirim lewat WhatsApp Business API di fungsi `otp_send` (`app/controllers/auth.php`).
-- **Irit AI**: tanpa kunci AI, Irit AI memakai aturan bawaan (khusus soal belanja). Buat `config/ai-lokal.txt` (baris 1: `gemini`/`claude`/`openai`, baris 2: API key, baris 3 opsional: model, baris 4 opsional: base URL) supaya Irit AI bisa ditanya apa saja, ingat percakapan, dan menampilkan kartu produk dari jawabannya. Jangan taruh API key di dalam zip atau repositori publik.
-- **Jarak toko**: angka contoh di tabel `stores.distance_m`, belum dari GPS.
-
-Sebelum dipakai sungguhan, ubah `debug` menjadi `false`.
-
-## Deploy online (Vercel)
-Sudah siap untuk Vercel Container Runtime: `Dockerfile` (FrankenPHP + pdo_pgsql + gd) dan `Caddyfile`. Database dibaca dari `DATABASE_URL` (mis. Neon), sesi login dan foto upload disimpan di PostgreSQL (tabel `sessions` dan `media`), jadi tidak bergantung pada file di server. Langkah lengkap ada di `DEPLOY-VERCEL.txt`.
-
-## Struktur folder
+```bash
+createdb -U postgres iritin
+psql -U postgres -d iritin -f database/schema.sql
+psql -U postgres -d iritin -f database/seed.sql
+php -S localhost:8000 -t public public/index.php
 ```
-app/            controllers, lib (Prediksi, Irit AI, Pdf, Housekeeping), views
-config/         config.example.php
-database/       schema.sql, seed.sql
-public/         index.php (pintu masuk), assets, manifest, service worker
-```
+
+Atur sandi database dulu di `config/config.php`. Pembayaran QRIS dan kode WhatsApp masih simulasi. Fitur lengkap, akun contoh, dan cara memasangnya online ada di [docs/PANDUAN.md](docs/PANDUAN.md).
+
+## Perjalanan produk
+
+[SELAGI](https://github.com/ringgabudiutama/selagi-pangan-surplus) (rencana bisnis), lalu [Panganova](https://github.com/ringgabudiutama/panganova-pangan-surplus) (tampilan dan sistem baru), lalu Irit.in.
+
+## Pembuat
+
+Ringga Budi Utama, mahasiswa D-IV Teknik Informatika Politeknik Negeri Malang.
+[Portofolio](https://ringgabudiutama.vercel.app) | [LinkedIn](https://www.linkedin.com/in/ringgabudiutama) | [Email](mailto:ringgabudiutama819@gmail.com)
